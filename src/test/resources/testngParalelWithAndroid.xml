@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Suite" parallel="tests">
+    <test name="Pixel8">
+        <parameter name="platformName" value="Android" />
+        <parameter name="udid" value="emulator-5554" />
+        <parameter name="deviceName" value="Pixel_8" />
+        <parameter name="systemPort" value="10000" />
+        <parameter name="chromeDriverPort" value="11000" />
+        <classes>
+            <class name="com.qa.runners.MyPixel8TestNGRunnerTest"/>
+        </classes>
+    </test>
+    <test name="Pixel7">
+        <parameter name="platformName" value="Android" />
+        <parameter name="udid" value="emulator-5556" />
+        <parameter name="deviceName" value="Pixel_7a_API_35" />
+        <parameter name="systemPort" value="10001" />
+        <parameter name="chromeDriverPort" value="11001" />
+        <classes>
+            <class name="com.qa.runners.MyPixel7TestNGRunnerTest"/>
+        </classes>
+    </test>
+<!--    <test name="ios">-->
+<!--        <parameter name="platformName" value ="ios"/>-->
+<!--        <parameter name="platformVersion" value ="17.5"/>-->
+<!--        <parameter name="udid" value="60571A71-2305-44D5-9D70-CBAE7F3FF816" />-->
+<!--        <parameter name="deviceName" value ="iphone 15 Pro"/>-->
+<!--        <parameter name="wdaLocalPort" value="10001" />-->
+<!--        <parameter name="webkitDebugProxyPort" value="11001" />-->
+<!--        <classes>-->
+<!--            <class name="com.qa.runners.MyPixel8TestNGRunnerTest"/>-->
+<!--        </classes>-->
+<!--    </test> &lt;!&ndash; Test &ndash;&gt;-->
+</suite> <!-- Suite -->

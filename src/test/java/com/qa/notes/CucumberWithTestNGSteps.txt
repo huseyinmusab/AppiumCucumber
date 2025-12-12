@@ -1,0 +1,111 @@
+1. Add Cucumber TestNG dependency
+=================================
+
+2. Add Maven Surefile Plugin
+============================
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>2.22.0</version>
+                <configuration>
+                    <!-- Suite testng xml file to consider for test execution -->
+                    <suiteXmlFiles>
+                        <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>
+                </configuration>
+            </plugin>
+
+
+3. Create testng.xml under src/test/resources path
+
+4. Create testng runner
+=======================
+GitHub: https://github.com/cucumber/cucumber-jvm/tree/master/testng
+GitHub Examples:https://github.com/cucumber/cucumber-jvm/tree/master/examples
+https://github.com/cucumber/cucumber-jvm/tree/master/examples/java-calculator-testng/src/test/java/io/cucumber/examples/testng
+
+5. Parallel execution
+======================
+
+6. Parallel execution reporting issue and possible solutions:
+=============================================================
+
+- Separate runner file for each device
+Tip: Use base class and abstract testNG annotations
+
+
+
+
+=================================QUIZ===============================================
+1)Behavioural Driven Development means
+We define behaviours before the development is started
+
+2)We are using Cucumber to automate test scripts. Does this mean we are following BDD?
+Not really.  BDD is an Agile practice and not a test automation practice.
+We can follow BDD without needing Cucumber.
+Cucumber is needed only when we decide to automate the behaviours.
+
+3)Can I run Cucumber scenarios in parallel using JUnit?
+no, with TestNG it is possible
+
+4)Can I run 2 runner files in parallel using TestNG?
+Yes
+
+5)Is it possible to use Cucumber Hooks along with JUnit hooks?
+YES
+
+6)Using Cucumber, is it possible to make feature files dependent on each other?
+no
+
+7)In Cucumber, is it possible to add dependency between scenarios?
+No
+
+8)In Cucumber, is it possible to order the scenarios?
+No
+
+9)I have a feature file login.feature and a step definition class loginSteps.java under src/test/java/qa/mobile package. Do I need to specify glue path and feature path in the runner file?
+No
+
+10)All Cucumber dependencies (cucumber-*) should be of the same version.
+TRUE
+
+11)The version of JUnit that comes bundled with cucumber-junit dependency is
+JUnit4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

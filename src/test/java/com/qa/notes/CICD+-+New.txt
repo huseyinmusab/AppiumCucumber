@@ -1,0 +1,180 @@
+====================================================
+Install Maven and Configure Maven Surefire Plugin
+====================================================
+-> Download Maven and unzip to local dir
+
+On Mac:
+-------
+-> add maven bin path to .zshrc
+
+On Windows:
+-----------
+-> add maven bin path to system environment variable
+
+Common:
+--------
+-> Configure the Maven Surefire Plugin
+-> Create separate TestNG XMLs for Android and iOS
+-> Execute from terminal/command prompt
+-> Delete the app builds
+
+
+
+Create Git repo for automation and commit the project
+========================================================
+Pre-requisite: Git account
+git init
+git add .
+git commit -m "initial commit"
+git remote add origin <remote repository URL>
+git remote -v
+git push -f origin master
+
+
+
+Fork and Clone the Sauce Labs demo app repo
+==============================================
+Sauce Labs demo app Git: https://github.com/saucelabs/sample-app-mobile
+
+==>git clone https://github.com/saucelabs/sample-app-mobile
+
+	
+
+Windows: Install and Configure Jenkins
+=========================================
+-> Download site: https://www.jenkins.io/download/
+-> Open CMD prompt and type "java -jar jenkins.jar"
+-> Launch http://localhost:8080
+-> Unlock Jenkins:
+Admin password: C:\Program Files (x86)\Jenkins\secrets\initialAdminPassword
+-> Create first admin user and login
+
+
+
+Mac: Install and Configure Jenkins
+=====================================
+-> brew install jenkins-lts
+-> brew services start jenkins-lts
+-> launch http://localhost:8080
+-> Unlock Jenkins: 
+Admin password: /Users/Om/.jenkins/secrets/initialAdminPassword
+-> Create first admin user and login
+
+
+
+Jenkins: Create Android build job (Dummy - We will just copy the pre-built APK)
+==============================================================
+
+On Windows:
+-----------
+echo f | xcopy /f /y D:\Software\apps\Android.SauceLabs.Mobile.Sample.app.2.2.1.apk .\android\app\build\Android.SauceLabs.Mobile.Sample.app.2.2.1.apk
+
+On Mac:
+-------
+#!/bin/zsh -l
+mkdir -p ${WORKSPACE}/android/app/build
+cp -R /Users/omprakashchavan/Documents/Softwares/Apps/Android.SauceLabs.Mobile.Sample.app.2.2.1.apk ${WORKSPACE}/android/app/build/Android.SauceLabs.Mobile.Sample.app.2.2.1.apk
+
+
+
+Jenkins: Create Android test job
+====================================
+
+On Windows:
+-----------
+echo f | xcopy /f /y %JENKINS_HOME%\jobs\Build_Android\workspace\android\app\build\Android.SauceLabs.Mobile.Sample.app.2.2.1.apk %WORKSPACE%\src\test\resources\app\Android.SauceLabs.Mobile.Sample.app.2.2.1.apk
+
+mvn clean test -Dsurefire.suiteXmlFiles=android.xml
+
+On Mac:
+-------
+#!/bin/zsh -l
+cp -R ${JENKINS_HOME}/workspace/Build_Android/android/app/build/Android.SauceLabs.Mobile.Sample.app.2.2.1.apk ${WORKSPACE}/src/test/resources/app/Android.SauceLabs.Mobile.Sample.app.2.2.1.apk
+export MAVEN_HOME=/Users/omprakashchavan/Documents/Softwares/apache-maven-3.8.6
+export PATH=$PATH:$MAVEN_HOME/bin
+mvn --version
+mvn clean test -Dsurefire.suiteXmlFiles=android.xml
+
+
+
+Jenkins: Create iOS build job (Dummy - just copy pre-built .APP file)
+====================================================================
+#!/bin/zsh -l
+mkdir -p ${WORKSPACE}/ios/app/build
+cp -R /Users/omprakashchavan/Documents/Softwares/Apps/SwagLabsMobileApp.app ${WORKSPACE}/ios/app/build/SwagLabsMobileApp.app
+
+
+Jenkins: Create iOS test job
+================================
+#!/bin/zsh -l
+rm -R ${WORKSPACE}/src/test/resources/app/SwagLabsMobileApp.app
+cp -R ${JENKINS_HOME}/workspace/Build_iOS/ios/app/build/SwagLabsMobileApp.app ${WORKSPACE}/src/test/resources/app/SwagLabsMobileApp.app
+export MAVEN_HOME=/Users/omprakashchavan/Documents/Softwares/apache-maven-3.8.6
+export PATH=$PATH:$MAVEN_HOME/bin
+mvn --version
+mvn clean test -Dsurefire.suiteXmlFiles=ios.xml
+
+
+
+13. Jenkins: Auto trigger jobs using SCM Polling
+================================================
+Steps same for Windows, Mac, iOS jobs and Android Jobs
+
+
+
+14. Jenkins: Auto trigger jobs using Git Webhooks (Recommended)
+===============================================================
+Steps same for Windows, Mac, iOS jobs and Android Jobs
+
+-> Install Git integration plugin
+-> Use ngrok to expose localhost over internet using randomised url
+
+
+
+15. Jenkins: Auto trigger jobs using Build Frequency (Recommended)
+=================================================================
+
+===============================  QUIZ  ===================================================================================================
+1)What is CD in CICD?
+-Continuous Development/Delivery
+-Continuous Deployment
+
+2)Why implement CICD?
+-Faster feedback
+-Faster iteration of the build
+
+3)Which build trigger should I select if I want to schedule a Jenkins job at a particular time?
+-Build frequency
+
+4)Which build trigger should I select if I want to trigger the Jenkins job immediately after the code is committed to the source control?
+-Github WebHooks
+
+5)What is the disadvantage of using "SCM polling" build trigger in Jenkins?
+both:
+-It may consume a lot of Jenkins resources
+-It may not trigger the Jenkins job immediately after the code is committed to the source control
+
+6)So I have developed an e2e functional automation framework for my mobile app that takes around 3 hours to execute. Our developers commit 5-10 changes on a daily basis. Would it make sense to run this automation immediately after every commit?
+-NO,In an agile team, 3 hours wait time to get a feedback on an individual commit may not be desired.
+I would either bring the execution time down to 15 minutes or execute only the critical paths
+that shouldn't take more than 15 minutes to complete or execute the automation at the end of the day after all the commits are done.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
